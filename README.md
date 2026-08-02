@@ -35,10 +35,11 @@ E(1) = 1
 E(n) = 2 - 2/(n + 2), n >= 2
 ```
 
-This gives `1.0x`, `1.5x`, `1.6x`, `1.667x`... total throughput, always below
-`2x`. The available budget is redistributed when a target has insufficient
-space. The scheduler calculates all accepted amounts before subtracting the
-same total from the source, preserving fuel conservation.
+Target count to total throughput: `1 -> 1.0x`, `2 -> 1.5x`, `3 -> 1.6x`,
+`4 -> 1.667x`. The curve always stays below `2x`. The available budget is
+redistributed when a target has insufficient space. The scheduler calculates
+all accepted amounts before subtracting the same total from the source,
+preserving fuel conservation.
 
 ![One source feeding multiple targets](docs/images/one-to-many-detail.png)
 
@@ -47,6 +48,8 @@ same total from the source, preserving fuel conservation.
 1. Click an unused fuel tank to start a draft route and show the check button.
 2. Click one or more compatible tanks to add targets. Transfer starts
    immediately.
+   Transfer is already active while the route is a draft; confirming only locks
+   it in to prevent accidental edits.
 3. Click a draft target again to remove it.
 4. Click the check button to finalize the route; with no targets it cancels.
 5. Click a finalized route source to stop the whole route.
