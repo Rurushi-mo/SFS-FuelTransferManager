@@ -1,0 +1,8 @@
+# Default owner for all project content.
+* @Rurushi-mo
+
+# Explicitly protect the highest-risk surfaces.
+/.github/ @Rurushi-mo
+/build/ @Rurushi-mo
+/src/ @Rurushi-mo
+/tests/ @Rurushi-mo

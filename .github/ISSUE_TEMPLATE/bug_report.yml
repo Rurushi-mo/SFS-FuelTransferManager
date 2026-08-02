@@ -1,0 +1,39 @@
+name: Bug report
+description: Report reproducible FuelTransferManager behavior
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not upload saves, game assemblies, APKs, credentials, or unsanitized logs.
+  - type: input
+    id: game-version
+    attributes:
+      label: Spaceflight Simulator version
+      placeholder: 1.6.00.16
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include the route layout and the exact tank-click sequence.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Other enabled code Mods
+      description: List only Mods that may patch fuel transfer or staging UI.

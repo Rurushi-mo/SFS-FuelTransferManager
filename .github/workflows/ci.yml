@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Repository policy
+        shell: powershell
+        run: .\build\Test-PublicRepository.ps1
+
+      - name: Repository policy behavior
+        shell: powershell
+        run: .\build\Test-PublicRepositoryBehavior.ps1
+
+      - name: Core tests
+        shell: powershell
+        run: .\build\Test-Core.ps1
+
+      - name: UI logic tests
+        shell: powershell
+        run: .\build\Test-UiLogic.ps1
+
+      - name: Desktop syntax tests
+        shell: powershell
+        run: .\build\Test-Desktop-Syntax.ps1

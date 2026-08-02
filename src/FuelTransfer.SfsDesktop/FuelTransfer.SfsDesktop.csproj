@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+          Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <Import Project="env.props" Condition="Exists('env.props')" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{8429C0E4-F74A-4362-A297-32A925979D30}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>FuelTransfer.SfsDesktop</RootNamespace>
+    <AssemblyName>FuelTransferManager</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(SfsManagedPath)\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(SfsManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(SfsManagedPath)\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(SfsManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(SfsManagedPath)\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(SfsManagedPath)\UnityEngine.UIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(SfsManagedPath)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(SfsManagedPath)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(SfsManagedPath)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>$(SfsManagedPath)\netstandard.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\FuelTransfer.Core\ITankPort.cs">
+      <Link>Core\ITankPort.cs</Link>
+    </Compile>
+    <Compile Include="..\FuelTransfer.Core\FixedStepTickGate.cs">
+      <Link>Core\FixedStepTickGate.cs</Link>
+    </Compile>
+    <Compile Include="..\FuelTransfer.Core\PointerGestureGate.cs">
+      <Link>Core\PointerGestureGate.cs</Link>
+    </Compile>
+    <Compile Include="..\FuelTransfer.Core\TransferPolicy.cs">
+      <Link>Core\TransferPolicy.cs</Link>
+    </Compile>
+    <Compile Include="..\FuelTransfer.Core\TransferRegistry.cs">
+      <Link>Core\TransferRegistry.cs</Link>
+    </Compile>
+    <Compile Include="..\FuelTransfer.Core\TransferRoute.cs">
+      <Link>Core\TransferRoute.cs</Link>
+    </Compile>
+    <Compile Include="..\FuelTransfer.Core\TransferRuntime.cs">
+      <Link>Core\TransferRuntime.cs</Link>
+    </Compile>
+    <Compile Include="..\FuelTransfer.Core\TransferScheduler.cs">
+      <Link>Core\TransferScheduler.cs</Link>
+    </Compile>
+    <Compile Include="FuelTransferController.cs" />
+    <Compile Include="FuelTransferMod.cs" />
+    <Compile Include="ConfirmButtonLayout.cs" />
+    <Compile Include="CopiedGraphicCleaner.cs" />
+    <Compile Include="CheckmarkGraphicLayout.cs" />
+    <Compile Include="CheckmarkRasterizer.cs" />
+    <Compile Include="NativeConfirmControl.cs" />
+    <Compile Include="Patches\ResourceModuleTogglePatch.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SfsBindings.cs" />
+    <Compile Include="SfsTankPort.cs" />
+    <Compile Include="SharpCheckmarkGraphic.cs" />
+    <Compile Include="StockTransferVisualizer.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

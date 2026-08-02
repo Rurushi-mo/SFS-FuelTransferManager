@@ -1,0 +1,29 @@
+# Build and test output
+artifacts/
+dist/
+**/bin/
+**/obj/
+
+# Local game dependency configuration
+src/FuelTransfer.SfsDesktop/env.props
+dependencies/desktop/
+dependencies/android/
+
+# User/IDE files
+*.user
+*.suo
+*.userprefs
+.vs/
+
+# Never track compiled or proprietary packages
+*.dll
+*.exe
+*.pdb
+*.apk
+*.pack
+*.so
+*.dat
+*.log
+*.zip
+*.7z
+*.rar
