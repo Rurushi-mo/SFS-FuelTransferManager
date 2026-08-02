@@ -36,7 +36,18 @@ does not prove compatibility with a real SFS build.
 
 The build resolves the game's `Managed` directory, checks required assemblies,
 compiles one `FuelTransferManager.dll`, and runs the real binding verifier. A
-local `env.props` may set `SfsManagedPath`; `env.props` is ignored by Git.
+local `env.props` may set `SfsManagedPath`. Create it from the tracked template:
+
+```powershell
+Copy-Item .\src\FuelTransfer.SfsDesktop\env.props.example `
+  .\src\FuelTransfer.SfsDesktop\env.props
+```
+
+Then replace `$(SFS_MANAGED_PATH)` in the copied file with the absolute path to
+your own game's `Spaceflight Simulator_Data\Managed` directory, or define the
+`SFS_MANAGED_PATH` environment variable. The copied `env.props` may reveal local
+drive letters, usernames, and Steam paths, so it is explicitly ignored by Git
+and must never be committed.
 
 Do not add proprietary dependencies to `dependencies/`. The directory contains
 documentation only.
